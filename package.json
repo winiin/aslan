@@ -1,0 +1,147 @@
+:root {
+  --ink: #0B1620;
+  --surface: #16222E;
+  --amber: #FF8A3D;
+  --mint: #3DDC97;
+  --muted: #8FA3B5;
+  --offwhite: #EDF2F5;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--offwhite);
+}
+
+.dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.dashboard__header h1 {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.dashboard__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem;
+}
+
+.report-form {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.report-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--ink);
+  border: 1px solid #25364280;
+  border-radius: 8px;
+  color: var(--offwhite);
+  padding: 0.5rem;
+  font-family: inherit;
+}
+
+.report-form__row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.report-form select {
+  flex: 1;
+  background: var(--ink);
+  color: var(--offwhite);
+  border: 1px solid #25364280;
+  border-radius: 8px;
+  padding: 0.5rem;
+}
+
+.report-form button {
+  background: var(--amber);
+  color: #412402;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.25rem;
+  cursor: pointer;
+}
+
+.report-form__error {
+  color: #F09595;
+  font-size: 0.85rem;
+}
+
+.ai-stream__item {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.ai-stream__tags {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+  align-items: center;
+}
+
+.tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  background: #25364280;
+}
+
+.ai-stream__district {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.district-ranking__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+}
+
+.district-ranking__rank {
+  color: var(--muted);
+  width: 1rem;
+}
+
+.district-ranking__name {
+  flex: 1;
+}
+
+.district-ranking__bar {
+  width: 60px;
+  height: 6px;
+  background: var(--surface);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.district-ranking__bar-fill {
+  height: 100%;
+  background: var(--amber);
+}
+
+.district-ranking__count {
+  width: 20px;
+  text-align: right;
+  color: var(--muted);
+}

@@ -1,0 +1,54 @@
+import { useState } from 'react';
+import { api } from '../api/client';
+
+export default function ReportForm({ districts, onCreated }) {
+  const [description, setDescription] = useState('');
+  const [districtId, setDistrictId] = useState(districts[0]?.id ?? '');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(null);
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    if (!description.trim() || !districtId) return;
+
+    setSubmitting(true);
+    setError(null);
+    try {
+      const report = await api.createReport({
+        description: description.trim(),
+        district_id: districtId,
+      });
+      onCreated(report);
+      setDescription('');
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="report-form">
+      <textarea
+        value={description}
+        onChange={(e) => setDescription(e.target.value)}
+        placeholder="Опишите проблему: яма на дороге, не горит фонарь, мусор не вывозят..."
+        rows={3}
+        required
+      />
+      <div className="report-form__row">
+        <select value={districtId} onChange={(e) => setDistrictId(e.target.value)}>
+          {districts.map((d) => (
+            <option key={d.id} value={d.id}>
+              {d.name}
+            </option>
+          ))}
+        </select>
+        <button type="submit" disabled={submitting}>
+          {submitting ? 'ИИ анализирует...' : 'Отправить'}
+        </button>
+      </div>
+      {error && <p className="report-form__error">{error}</p>}
+    </form>
+  );
+}
